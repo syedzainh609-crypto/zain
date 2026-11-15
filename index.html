@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Syed Zain Hussain</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Syed Zain Hussain</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Portfolio of Syed Zain Hussain, a Karachi-based graphic designer, video editor and 2D animator with 7+ years of experience in branding, motion graphics and ad creatives.">
@@ -316,6 +312,37 @@ select option { background: var(--bg); color: var(--ink); }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--accent); }
 
+
+/* feeds in motion */
+.phs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 40px); justify-items: center; align-items: start; }
+.ph { position: relative; display: block; width: min(100%, 270px); aspect-ratio: 9 / 18.5; border-radius: clamp(16px, 3.4vw, 34px); border: clamp(3px, .7vw, 7px) solid var(--ink); overflow: hidden; background: var(--surface); text-decoration: none; box-shadow: 0 24px 50px rgba(8, 10, 20, .22); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.phs .ph:nth-child(2) { margin-top: clamp(16px, 4vw, 56px); }
+.ph:hover { transform: translateY(-6px); }
+.ph-n { position: absolute; z-index: 3; top: 6px; left: 50%; width: 28%; height: clamp(5px, 1.2vw, 12px); border-radius: 99px; background: var(--ink); transform: translateX(-50%); }
+.ph-t { position: absolute; inset: 0; display: block; padding-top: 6%; animation: phs 46s linear infinite; }
+.ph.rev .ph-t { animation-direction: reverse; animation-duration: 54s; }
+.ph:hover .ph-t, .ph:focus-visible .ph-t { animation-play-state: paused; }
+.ph-t > span { display: block; }
+.ph-t img { display: block; width: 100%; height: auto; margin-bottom: 3px; }
+.ph-l { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 26px 10px 9px; font: 400 clamp(.5rem, 1.4vw, .72rem) var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; text-align: center; background: linear-gradient(transparent, rgba(8, 10, 20, .8)); }
+@keyframes phs { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ph-t { animation: none; } }
+
+/* book lab */
+.lab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 72px); align-items: center; }
+.stage { perspective: 1400px; display: grid; place-items: center; min-height: clamp(380px, 52vw, 560px); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage:active { cursor: grabbing; }
+.bk3 { --w: clamp(190px, 26vw, 290px); --h: calc(var(--w) * 1.3725); --t: calc(var(--w) * .16); position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; will-change: transform; }
+.bk3 .f { position: absolute; overflow: hidden; backface-visibility: hidden; background: #0c1020; }
+.bk3 .f img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.bk3 .fr { inset: 0; transform: translateZ(calc(var(--t) / 2)); box-shadow: inset 4px 0 8px rgba(0, 0, 0, .35); }
+.bk3 .bkf { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
+.bk3 .sp { top: 0; height: var(--h); width: var(--t); left: calc(var(--t) / -2); transform: rotateY(-90deg); }
+.bk3 .pg { top: 3px; bottom: 3px; width: var(--t); right: calc(var(--t) / -2); transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #f4f1ea 0 2px, #d9d4c7 2px 3px); backface-visibility: visible; }
+.bk3 .tp { left: 3px; right: 3px; height: var(--t); top: calc(var(--t) / -2); transform: rotateX(90deg); background: #ebe7dc; backface-visibility: visible; }
+.labt h3 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); margin: 10px 0 14px; }
+.labt p { color: var(--mute); max-width: 44ch; margin-bottom: 22px; }
+@media (max-width: 860px) { .lab { grid-template-columns: minmax(0, 1fr); } .stage { min-height: 400px; } }
 @media (max-width: 860px) {
   .hero-grid, .ab, .ct { grid-template-columns: minmax(0, 1fr); }
   .big7 { justify-content: flex-start; }
@@ -349,9 +376,7 @@ select option { background: var(--bg); color: var(--ink); }
 }
 </style>
 
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+</head><body><a class="skip" href="#main">Skip to content</a>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="prog" aria-hidden="true"></div>
 <header class="site">
@@ -399,7 +424,7 @@ select option { background: var(--bg); color: var(--ink); }
   var EMAIL = "syedzainh609@gmail.com";
   var BEHANCE = "https://www.behance.net/syedhussain7";
   var CATS = ["Branding", "Graphic Design", "Motion Graphics", "Animation", "Video Editing", "Digital Creatives"];
-  var AS = {"img": {"ds-1": [1000, 1000], "ds-2": [1000, 1000], "ds-3": [1000, 1000], "ds-4": [1000, 1000], "ce-1": [1000, 1000], "ce-2": [1000, 1000], "cc-1": [1000, 523], "cc-2": [1000, 1250], "cc-3": [1000, 1000], "cc-4": [720, 1280], "np-1": [1000, 523], "np-2": [1000, 1000], "np-3": [1000, 1000], "np-4": [1000, 1000], "np-5": [1000, 1000], "ck-1": [720, 1280], "ck-2": [1000, 1000], "ck-3": [720, 1280], "ck-4": [1000, 523], "bn-1": [1000, 1000], "maryland-1": [900, 900], "maryland-2": [900, 900], "maryland-3": [900, 900], "maryland-4": [900, 900], "social-1": [760, 950], "social-2": [760, 950], "social-3": [760, 950], "social-4": [760, 950], "logo-1": [960, 540], "logo-2": [960, 540], "logo-3": [960, 540], "reel-pk": [560, 560], "am-1": [1080, 1080], "am-2": [1080, 1080], "am-3": [1080, 1080], "am-4": [1080, 1080], "am-5": [1080, 1080], "sh-1": [1080, 1080], "sh-2": [1080, 1080], "sh-3": [1080, 1080], "sh-4": [1080, 1080], "fr-1": [1400, 1400], "fr-2": [1400, 1400], "fr-3": [1400, 1400], "fr-4": [1400, 1400], "fr-5": [1400, 1400], "ik-1": [1080, 1080], "ik-2": [1080, 1080], "ik-3": [1080, 1080], "ik-4": [1080, 1080], "ik-5": [1080, 1080], "ef-1": [1080, 451], "ef-2": [1080, 1350], "ef-3": [1080, 1350], "ef-4": [1080, 1350], "tp-1": [1080, 1080], "tp-2": [1080, 1080], "tp-3": [1080, 1080], "tp-4": [1080, 1080], "ge-1": [1080, 1080], "ge-2": [1080, 1080], "ge-3": [1080, 1080], "ge-4": [1080, 1080], "sc-1": [787, 1400], "sc-2": [787, 1400], "sc-3": [787, 1400], "sc-4": [787, 1400], "au-1": [1400, 1400], "au-2": [1400, 1400], "au-3": [1400, 1400], "au-4": [1400, 1400], "au-5": [1080, 1080], "bk-3": [1400, 933], "bk-1": [1400, 933], "bk-2": [1400, 933], "bk-4": [1400, 933], "maryland-5": [1080, 1080], "maryland-6": [1080, 1080], "maryland-7": [1080, 1080], "maryland-8": [1080, 1080]}, "vid": {"logo-1": [640, 360], "logo-2": [640, 360], "logo-3": [640, 360], "reel-pk": [560, 560]}};
+  var AS = {"img": {"ds-1": [1000, 1000], "ds-2": [1000, 1000], "ds-3": [1000, 1000], "ds-4": [1000, 1000], "ce-1": [1000, 1000], "ce-2": [1000, 1000], "cc-1": [1000, 523], "cc-2": [1000, 1250], "cc-3": [1000, 1000], "cc-4": [720, 1280], "np-1": [1000, 523], "np-2": [1000, 1000], "np-3": [1000, 1000], "np-4": [1000, 1000], "np-5": [1000, 1000], "ck-1": [720, 1280], "ck-2": [1000, 1000], "ck-3": [720, 1280], "ck-4": [1000, 523], "bn-1": [1000, 1000], "maryland-1": [900, 900], "maryland-2": [900, 900], "maryland-3": [900, 900], "maryland-4": [900, 900], "social-1": [760, 950], "social-2": [760, 950], "social-3": [760, 950], "social-4": [760, 950], "logo-1": [960, 540], "logo-2": [960, 540], "logo-3": [960, 540], "reel-pk": [560, 560], "am-1": [1080, 1080], "am-2": [1080, 1080], "am-3": [1080, 1080], "am-4": [1080, 1080], "am-5": [1080, 1080], "sh-1": [1080, 1080], "sh-2": [1080, 1080], "sh-3": [1080, 1080], "sh-4": [1080, 1080], "fr-1": [1400, 1400], "fr-2": [1400, 1400], "fr-3": [1400, 1400], "fr-4": [1400, 1400], "fr-5": [1400, 1400], "ik-1": [1080, 1080], "ik-2": [1080, 1080], "ik-3": [1080, 1080], "ik-4": [1080, 1080], "ik-5": [1080, 1080], "ef-1": [1080, 451], "ef-2": [1080, 1350], "ef-3": [1080, 1350], "ef-4": [1080, 1350], "tp-1": [1080, 1080], "tp-2": [1080, 1080], "tp-3": [1080, 1080], "tp-4": [1080, 1080], "ge-1": [1080, 1080], "ge-2": [1080, 1080], "ge-3": [1080, 1080], "ge-4": [1080, 1080], "sc-1": [787, 1400], "sc-2": [787, 1400], "sc-3": [787, 1400], "sc-4": [787, 1400], "au-1": [1400, 1400], "au-2": [1400, 1400], "au-3": [1400, 1400], "au-4": [1400, 1400], "au-5": [1080, 1080], "bk-3": [1400, 933], "bk-1": [1400, 933], "bk-2": [1400, 933], "bk-4": [1400, 933], "maryland-5": [1080, 1080], "maryland-6": [1080, 1080], "maryland-7": [1080, 1080], "maryland-8": [1080, 1080], "maryland-9": [1080, 1080], "maryland-10": [1080, 1080], "maryland-11": [1080, 1080], "maryland-12": [1080, 1080], "maryland-13": [1080, 1080], "maryland-14": [1080, 1080], "maryland-15": [1080, 1080], "maryland-16": [1080, 1080], "mc-cover": [1400, 518], "sh-dp": [1080, 1080], "sh-cover": [1400, 518], "sh-5": [1080, 1080], "sh-6": [1080, 1080], "sh-7": [1080, 1080], "am-6": [1080, 1080], "am-7": [1080, 1080], "am-8": [1080, 1080], "am-9": [1080, 1080], "ik-6": [1080, 1080], "ik-7": [1080, 1080], "ik-8": [1080, 1080], "jn-cover": [1020, 1400], "jn-back": [1020, 1400], "jn-spine": [93, 1800], "fr-6": [1400, 1400], "fr-7": [1400, 1400], "fr-8": [1400, 1400], "fr-9": [1400, 1400]}, "vid": {"logo-1": [640, 360], "logo-2": [640, 360], "logo-3": [640, 360], "reel-pk": [560, 560]}};
   var FINE = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ar = '<span class="ar" aria-hidden="true">&rarr;</span>';
@@ -454,6 +479,7 @@ select option { background: var(--bg); color: var(--ink); }
     {"slug": "scopus-article-publication", "title": "Scopus Article Publication", "k": 12, "year": "", "date": "", "kind": "Academic publishing ads", "cats": ["Digital Creatives", "Graphic Design"], "tools": [SUITE], "url": BEHANCE, "sum": "Ads for a service that helps researchers publish in Scopus-indexed journals.", "obj": "Explain fast journal publication to researchers and students, and move them to enquire.", "app": "Clean white layouts, journal quartile callouts from Q1 to Q4, an offer badge and indexing logos build credibility. A friendly professional photo keeps the tone approachable.", "del": ["Submission-to-acceptance ads", "Quartile ads", "Offer posts"], "client": "Scopus Article Publication"},
     {"slug": "australian-publishing-house", "title": "Australian Publishing House", "k": 12, "year": "", "date": "", "kind": "Brand identity and ads", "cats": ["Branding", "Digital Creatives", "Graphic Design"], "tools": [SUITE], "url": BEHANCE, "sum": "A kangaroo logo and promotional ads for a book publisher that serves authors worldwide.", "obj": "Give a publisher a recognizable mark and ads that promote self-publishing worldwide.", "app": "The kangaroo mark carries Australian colors into a flexible logo lockup. The ads reuse that palette for offer-led posts with a clear price and platform reach.", "del": ["Logo", "Self-publishing ads", "Offer posts"], "client": "Australian Publishing House"},
     {"slug": "book-cover-design", "title": "Book Cover Design", "k": 12, "year": "", "date": "", "kind": "Cover and mockup design", "cats": ["Graphic Design", "Branding"], "tools": [SUITE], "url": BEHANCE, "sum": "Hardcover cover designs for two non-fiction books, The Hustler's Legacy and The Unseen Leaders, shown in studio mockups.", "obj": "Design covers that carry each book's subject, and present them in realistic mockups for the authors.", "app": "Dark, high-contrast covers with strong typography are placed in studio-style mockups, so authors can see the finished books before print.", "del": ["Front and back covers", "Spine design", "Book mockups"]},
+    {"slug": "the-unseen-leaders", "title": "The Unseen Leaders", "client": "Dr. Janet Lockhart-Jones", "k": 9, "year": "", "date": "", "kind": "Book cover design", "cats": ["Graphic Design", "Digital Creatives"], "tools": [SUITE], "url": BEHANCE, "sum": "A full wrap cover (front, back and spine) for a nonfiction book on the systemic exclusion of Black leaders.", "obj": "Give a serious, research-driven book a cover that stops a reader in a shelf or a thumbnail, and carry the same voice across the back cover and spine.", "app": "The front uses a spotlight, three silenced figures and heavy distressed type to state the subject at once. The back and spine move to a calm deep navy with the same title lockup, so the wrap reads as one object.", "del": ["Front cover", "Back cover with blurb layout", "Spine", "Publisher logo placement"]},
     { slug: "social-media-design", title: "Social Media Design", k: 16, year: "2026", date: "January 2026", kind: "Ad creatives and social posts",
       cats: ["Digital Creatives", "Graphic Design"], tools: ["Photoshop", "Illustrator"], url: gb("241826719/SOCIAL-MEDIA-DESIGN"),
       sum: "High-converting ad creatives designed to lift engagement and sales.",
@@ -501,28 +527,29 @@ select option { background: var(--bg); color: var(--ink); }
   /* Artwork per project. `stack` is the cover (left, right, centre), `gal` is the case-study gallery.
      Gallery entries starting with "v:" are looping videos. */
   var MEDIA = {
-    "maryland-author-house": { stack: ["maryland-2", "maryland-3", "maryland-1"], gal: ["maryland-1", "maryland-2", "maryland-3", "maryland-4", "maryland-5", "maryland-6", "maryland-7", "maryland-8"], alt: "Maryland Author House promotional post", note: "Promotional posts from the Maryland Author House campaign. The full brand identity is on Behance." },
+    "maryland-author-house": { stack: ["maryland-2", "maryland-3", "maryland-1"], gal: ["maryland-1", "maryland-2", "maryland-3", "maryland-4", "maryland-5", "maryland-6", "maryland-7", "maryland-8", "mc-cover", "maryland-9", "maryland-10", "maryland-11", "maryland-12", "maryland-13", "maryland-14", "maryland-15", "maryland-16"], alt: "Maryland Author House promotional post", note: "Promotional posts, tips and a Facebook cover from the Maryland Author House campaign. The full brand identity is on Behance." },
     "the-click-commerce": { stack: ["cc-3", "cc-4", "cc-2"], gal: ["cc-2", "cc-3", "cc-4", "cc-1"], alt: "The Click Commerce ad creative", note: "Walmart and Shopify automation ads in four formats." },
     "the-nation-publishers": { stack: ["np-3", "np-5", "np-2"], gal: ["np-2", "np-3", "np-4", "np-5", "np-1"], alt: "The Nation Publishers carousel slide", note: "The carousel in order, then the landscape ad." },
     "clikies": { stack: ["ck-3", "ck-1", "ck-2"], gal: ["ck-2", "ck-3", "ck-1", "ck-4"], alt: "Clikies ad creative", note: "Square, story and landscape versions of the plan ads." },
     "dha-suffa-university": { stack: ["ds-3", "ds-4", "ds-2"], gal: ["ds-2", "ds-1", "ds-4", "ds-3"], alt: "DHA Suffa University event post", note: "Event, seminar and community posts for the university." },
     "celeste-bpo-hiring": { stack: ["ce-1", "ce-2"], gal: ["ce-2", "ce-1", "v:logo-2"], alt: "Celeste BPO hiring post", note: "Two hiring posts and the Celeste logo animation, playing as a loop." },
-    "am-consultant": { stack: ["am-3", "am-5", "am-2"], gal: ["am-1", "am-2", "am-3", "am-4", "am-5"], alt: "AM Consultant social post", note: "Visa, scholarship and study-abroad posts, with the profile grid first." },
-    "shawn-obrien-book-promotion": { stack: ["sh-3", "sh-4", "sh-2"], gal: ["sh-1", "sh-2", "sh-3", "sh-4"], alt: "Shawn O'Brien book promotion post", note: "The profile grid, then posts for Dating From Within and Real Life Cookbook." },
-    "bitter-and-sweet-splendor-of-love": { stack: ["fr-3", "fr-5", "fr-2"], gal: ["fr-1", "fr-2", "fr-3", "fr-4", "fr-5"], alt: "Book promotion post", note: "Quote and review posts for the novel." },
-    "inked-publishers": { stack: ["ik-3", "ik-4", "ik-1"], gal: ["ik-1", "ik-2", "ik-3", "ik-4", "ik-5"], alt: "Inked Publishers ad", note: "Package ads and a seasonal offer post." },
+    "am-consultant": { stack: ["am-3", "am-5", "am-2"], gal: ["am-1", "am-2", "am-3", "am-4", "am-5", "am-6", "am-7", "am-8", "am-9"], alt: "AM Consultant social post", note: "Visa, scholarship and study-abroad posts, with the profile grid first, then Qatar, Dubai and Oman work-permit posts." },
+    "shawn-obrien-book-promotion": { stack: ["sh-3", "sh-4", "sh-2"], gal: ["sh-1", "sh-dp", "sh-cover", "sh-2", "sh-3", "sh-4", "sh-5", "sh-6", "sh-7"], alt: "Shawn O'Brien book promotion post", note: "The profile grid, author dp and Facebook cover, then posts for Dating From Within, Real Life Cookbook and the Amazon trilogy." },
+    "bitter-and-sweet-splendor-of-love": { stack: ["fr-3", "fr-5", "fr-2"], gal: ["fr-1", "fr-2", "fr-3", "fr-4", "fr-5", "fr-6", "fr-7", "fr-8", "fr-9"], alt: "Book promotion post", note: "Cover mockup and quote posts for the novel, in a dark gold style." },
+    "inked-publishers": { stack: ["ik-3", "ik-4", "ik-1"], gal: ["ik-1", "ik-2", "ik-3", "ik-4", "ik-5", "ik-6", "ik-7", "ik-8"], alt: "Inked Publishers ad", note: "Package ads and a seasonal offer post." },
     "eforge-digital": { stack: ["ef-3", "ef-4", "ef-2"], gal: ["ef-1", "ef-2", "ef-3", "ef-4"], alt: "eForge Digital post", note: "The feed grid and individual posts." },
     "texas-psychiatry-group": { stack: ["tp-3", "tp-4", "tp-2"], gal: ["tp-1", "tp-2", "tp-3", "tp-4"], alt: "Texas Psychiatry Group ad", note: "Service awareness ads for the practice." },
     "get-exam-expert": { stack: ["ge-3", "ge-4", "ge-2"], gal: ["ge-1", "ge-2", "ge-3", "ge-4"], alt: "Get Exam Expert ad", note: "Exam help ads in four layouts." },
     "scopus-article-publication": { stack: ["sc-3", "sc-4", "sc-2"], gal: ["sc-1", "sc-2", "sc-3", "sc-4"], alt: "Scopus Article Publication ad", note: "Vertical ads for story and reel placements." },
     "australian-publishing-house": { stack: ["au-3", "au-4", "au-2"], gal: ["au-5", "au-1", "au-2", "au-3", "au-4"], alt: "Australian Publishing House creative", note: "The logo, then the promotional ads." },
+    "the-unseen-leaders": { stack: ["jn-back", "jn-cover"], gal: ["jn-cover", "jn-back", "jn-spine"], alt: "The Unseen Leaders book cover", note: "Front cover, back cover and spine of the full wrap." },
     "book-cover-design": { stack: ["bk-3", "bk-4", "bk-1"], gal: ["bk-1", "bk-2", "bk-3", "bk-4"], alt: "Book cover mockup", note: "Cover mockups for two books." },
     "social-media-design": { stack: ["social-2", "social-3", "social-1"], gal: ["social-1", "social-4", "social-2", "social-3"], alt: "Social media ad creative", note: "Ad creatives for Success Ecom, an e-commerce business-growth brand. More ad work is on Behance." },
     "animated-logo-motion-design": { mode: "diag", stack: ["logo-2", "logo-3", "logo-1"], gal: ["v:logo-1", "v:logo-2", "v:logo-3"], alt: "Animated logo", labels: ["Dulcye Bakery", "Celeste BPO Solutions", "ZH personal intro"], note: "Three of the animations, playing as loops. The full set is on Behance." }
   };
   P.forEach(function (p) { var m = MEDIA[p.slug]; if (m) { p.stack = m.stack; p.gal = m.gal; p.mode = m.mode; p.galAlt = m.alt; p.galNote = m.note; p.labels = m.labels; } });
   var bySlug = {}; P.forEach(function (p) { bySlug[p.slug] = p; });
-  var featured = ["maryland-author-house", "the-click-commerce", "dha-suffa-university", "animated-logo-motion-design", "inked-publishers", "texas-psychiatry-group", "book-cover-design"];
+  var featured = ["maryland-author-house", "the-click-commerce", "dha-suffa-university", "animated-logo-motion-design", "inked-publishers", "texas-psychiatry-group", "the-unseen-leaders"];
   var state = { cat: "All" };
 
   /* Showreel wall: [id, label, case study]. "v:" ids are videos. */
@@ -560,7 +587,10 @@ select option { background: var(--bg); color: var(--ink); }
     ["ef-4", "eForge Digital", "eforge-digital"],
     ["ik-3", "Inked Publishers", "inked-publishers"],
     ["am-4", "AM Consultant", "am-consultant"],
-    ["fr-3", "The Bitter and Sweet Splendor of Love", "bitter-and-sweet-splendor-of-love"]
+    ["fr-3", "The Bitter and Sweet Splendor of Love", "bitter-and-sweet-splendor-of-love"],
+    ["jn-cover", "The Unseen Leaders", "the-unseen-leaders"], ["maryland-9", "Maryland Author House", "maryland-author-house"], ["sh-dp", "Shawn O'Brien", "shawn-obrien-book-promotion"],
+    ["am-7", "AM Consultant", "am-consultant"], ["ik-6", "Inked Publishers", "inked-publishers"], ["fr-7", "The Bitter and Sweet Splendor of Love", "bitter-and-sweet-splendor-of-love"],
+    ["maryland-12", "Maryland Author House", "maryland-author-house"], ["sh-6", "Shawn O'Brien", "shawn-obrien-book-promotion"]
   ];
 
   /* media helpers */
@@ -602,6 +632,22 @@ select option { background: var(--bg); color: var(--ink); }
   }
   function chars(s, cls) { return '<span class="' + (cls || "") + '" aria-hidden="true">' + s.split("").map(function (c) { return c === " " ? " " : '<span class="ch">' + c + "</span>"; }).join("") + "</span>"; }
 
+
+  function phone(id, label, slug, ids, rev) {
+    var im = ids.map(function (n) { var d = AS.img[n]; return '<img src="img/' + n + '.jpg" width="' + d[0] + '" height="' + d[1] + '" alt="" loading="lazy" decoding="async">'; }).join("");
+    return '<a class="ph' + (rev ? " rev" : "") + '" href="#case-' + slug + '" aria-label="' + label + ' feed, open case study"><span class="ph-n" aria-hidden="true"></span><span class="ph-t" aria-hidden="true"><span>' + im + "</span><span>" + im + '</span></span><b class="ph-l">' + label + "</b></a>";
+  }
+  function feeds() {
+    return '<section class="sec" aria-labelledby="fd"><div class="sec-h"><h2 id="fd">Feeds in motion</h2><span class="mono">Real posts, scrolling as they would on a profile</span></div><div class="phs">' +
+      phone("a", "Maryland Author House", "maryland-author-house", ["maryland-9", "maryland-10", "maryland-11", "maryland-12", "maryland-13", "maryland-14", "maryland-15", "maryland-16"], false) +
+      phone("b", "Shawn O'Brien", "shawn-obrien-book-promotion", ["sh-dp", "sh-5", "sh-6", "sh-7", "sh-1", "sh-2", "sh-3", "sh-4"], true) +
+      phone("c", "AM Consultant", "am-consultant", ["am-6", "am-7", "am-8", "am-9", "am-2", "am-3", "am-4", "am-5"], false) + "</div></section>";
+  }
+  function bookLab() {
+    return '<section class="sec" aria-labelledby="bl"><div class="sec-h"><h2 id="bl">Book lab</h2><span class="mono">Drag to turn the book</span></div><div class="lab"><div class="stage" id="bkst"><div class="bk3" id="bk3" role="img" aria-label="3D view of The Unseen Leaders book wrap">' +
+      '<div class="f fr"><img src="img/jn-cover.jpg" alt=""></div><div class="f bkf"><img src="img/jn-back.jpg" alt=""></div><div class="f sp"><img src="img/jn-spine.jpg" alt=""></div><div class="f pg"></div><div class="f tp"></div></div></div>' +
+      '<div class="labt"><span class="mono">Cover design</span><h3>The Unseen Leaders</h3><p>The front, spine and back of the wrap, put back together as one object. Turn it to check how the three parts work as a single design.</p><a class="btn" href="#case-the-unseen-leaders">See the case study ' + ar + "</a></div></div></section>";
+  }
   function cta() {
     return '<section class="cta" aria-labelledby="ct-h"><span class="mono">Available for freelance and remote projects</span><h2 id="ct-h">Have a brand, a campaign or a story to move?</h2>' +
       '<div class="row"><a class="btn pri" href="#contact">Start a project ' + ar + '</a><a class="btn" href="' + BEHANCE + '" target="_blank" rel="noopener">Full Behance portfolio ' + ar + "</a></div></section>";
@@ -648,7 +694,7 @@ select option { background: var(--bg); color: var(--ink); }
         '<section class="stats" aria-label="Results in numbers">' + stats + "</section>" +
         '<section class="sec" aria-labelledby="fw"><div class="sec-h"><h2 id="fw">Selected work</h2><a class="btn" href="#work">All projects ' + ar + '</a></div><div class="feat">' + f + "</div></section>" +
         '<section class="sec" aria-labelledby="sw"><div class="sec-h"><h2 id="sw">Showreel wall</h2><span class="mono">Hover to pause &middot; click to open</span></div>' +
-        '<div class="wall">' + wallRow(even, false) + wallRow(odd, true) + "</div></section>" +
+        '<div class="wall">' + wallRow(even, false) + wallRow(odd, true) + "</div></section>" + bookLab() + feeds() +
         '<section class="sec" aria-labelledby="cp"><div class="sec-h"><h2 id="cp">What I do</h2></div><ul class="caps">' + caps + "</ul></section>" + cta();
     },
     work: function () {
@@ -746,8 +792,22 @@ select option { background: var(--bg); color: var(--ink); }
     document.querySelectorAll(".nl").forEach(function (a) { if (a.getAttribute("data-r") === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
     var h1 = document.getElementById("h1"); if (h1) h1.focus({ preventScroll: true });
-    startTC(); setupReveal(main);
+    startTC(); setupReveal(main); initBook();
     setTimeout(function () { main.querySelectorAll('.rv:not(.in)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }); }, 1600);
+  }
+  function initBook() {
+    var b = document.getElementById("bk3"), st = document.getElementById("bkst"); if (!b || !st) return;
+    var ry = -28, rx = -6, vy = REDUCE ? 0 : .18, drag = false, lx = 0, ly = 0, hover = false;
+    function put() { b.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)"; }
+    st.addEventListener("pointerdown", function (e) { drag = true; lx = e.clientX; ly = e.clientY; try { st.setPointerCapture(e.pointerId); } catch (x) {} });
+    st.addEventListener("pointermove", function (e) { if (!drag) return; ry += (e.clientX - lx) * .6; rx = Math.max(-40, Math.min(40, rx - (e.clientY - ly) * .3)); lx = e.clientX; ly = e.clientY; put(); });
+    function up() { drag = false; }
+    st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+    st.addEventListener("mouseenter", function () { hover = true; }); st.addEventListener("mouseleave", function () { hover = false; });
+    st.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") ry -= 20; else if (e.key === "ArrowRight") ry += 20; put(); });
+    st.tabIndex = 0;
+    put();
+    (function tick() { if (!b.isConnected) return; if (!drag && !hover && vy) { ry += vy; put(); } requestAnimationFrame(tick); })();
   }
   function startTC() {
     cancelAnimationFrame(tcRaf);
@@ -1024,5 +1084,4 @@ select option { background: var(--bg); color: var(--ink); }
 })();
 </script>
 
-</body>
-</html>
+</body></html>
