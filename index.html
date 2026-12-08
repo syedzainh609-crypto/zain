@@ -350,6 +350,28 @@ select option { background: var(--bg); color: var(--ink); }
 .wi, .gal .gi { border-radius: 16px; }
 .wi img, .wi video { border-radius: 16px; }
 
+/* aesthetic motion */
+.hero h1 .ch { animation: chin .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 38ms + 150ms); }
+@keyframes chin { from { opacity: 0; transform: translateY(.45em) rotate(4deg); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.stat, .card, .caps li, .blk, .meta, .cta, .labt, .sk > div, .tl li, .out, .pn a, .facts { position: relative; }
+.card, .caps li, .blk, .cta, .labt { overflow: hidden; }
+.stat b { font-size: clamp(3rem, 7.4vw, 6.6rem); }
+.stat::after, .card::after, .caps li::after, .blk::after, .labt::after, .cta::after, .sk > div::after, .tl li::after, .pn a::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%); }
+.stat:hover::after, .card:hover::after, .caps li:hover::after, .blk:hover::after, .labt:hover::after, .cta:hover::after, .sk > div:hover::after, .tl li:hover::after, .pn a:hover::after { opacity: 1; }
+.btn { position: relative; overflow: hidden; }
+.btn::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transition: left .7s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.btn:hover::before { left: 130%; }
+.big7 b, .stat b { animation: glowp 5s ease-in-out infinite alternate; }
+@keyframes glowp { from { text-shadow: 0 0 0 transparent; } to { text-shadow: 0 0 38px color-mix(in srgb, var(--accent) 45%, transparent); } }
+.phs .ph:nth-child(odd) { animation: bob 7s ease-in-out infinite alternate; }
+.phs .ph:nth-child(2) { animation: bob 8s ease-in-out -3s infinite alternate; }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 -12px; } }
+.bk3 { animation: none; }
+.sec-h h2 { background: linear-gradient(100deg, var(--ink) 40%, var(--accent) 50%, var(--ink) 60%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 9s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .hero h1 .ch, .big7 b, .stat b, .phs .ph, .sec-h h2 { animation: none !important; } .sec-h h2 { -webkit-text-fill-color: currentColor; background: none; } }
+
 /* feeds in motion */
 .phs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 40px); justify-items: center; align-items: start; }
 .ph { position: relative; display: block; width: min(100%, 270px); aspect-ratio: 9 / 18.5; border-radius: clamp(16px, 3.4vw, 34px); border: clamp(3px, .7vw, 7px) solid var(--edge); overflow: hidden; background: var(--surface); text-decoration: none; box-shadow: 0 24px 50px rgba(8, 10, 20, .22); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
@@ -831,9 +853,11 @@ select option { background: var(--bg); color: var(--ink); }
     document.querySelectorAll(".nl").forEach(function (a) { if (a.getAttribute("data-r") === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
     var h1 = document.getElementById("h1"); if (h1) h1.focus({ preventScroll: true });
-    startTC(); setupReveal(main); initBook();
+    startTC(); setupReveal(main); initBook(); stagger();
     setTimeout(function () { main.querySelectorAll('.rv:not(.in)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }); }, 1600);
   }
+  document.addEventListener("pointermove", function (e) { var g = e.target.closest ? e.target.closest(".stat,.card,.caps li,.blk,.labt,.cta,.sk > div,.tl li,.pn a") : null; if (!g) return; var r = g.getBoundingClientRect(); g.style.setProperty("--mx", (e.clientX - r.left) + "px"); g.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+  function stagger() { document.querySelectorAll(".hero h1 .ch").forEach(function (c, i) { c.style.setProperty("--i", i); }); }
   function initBook() {
     var b = document.getElementById("bk3"), st = document.getElementById("bkst"); if (!b || !st) return;
     var ry = -28, rx = -6, vy = REDUCE ? 0 : .18, drag = false, lx = 0, ly = 0, hover = false;
