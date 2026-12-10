@@ -435,6 +435,19 @@ select option { background: var(--bg); color: var(--ink); }
   .wr .set[aria-hidden="true"] { display: none; }
   * { transition: none !important; }
 }
+
+/* hero 3d (Spline) */
+.hero{position:relative}
+.hero3d{position:absolute;top:-4%;right:-6%;width:min(62%,780px);height:108%;z-index:0;mix-blend-mode:screen;opacity:0;transition:opacity 1.6s ease;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+.hero3d.on{opacity:1}
+.hero3d iframe{width:100%;height:100%;border:0;background:transparent;display:block}
+.hero>*:not(.hero3d){position:relative;z-index:1}
+.hero-top,.hero-grid,.hero h1,.hero .big7,.hero .lede{pointer-events:none}
+.hero a,.hero .btn{pointer-events:auto}
+@media (max-width:760px){.hero3d{width:110%;right:-30%;top:8%;height:70%;opacity:0}.hero3d.on{opacity:.55}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .hero3d{display:none}}
+:root[data-theme="light"] .hero3d{display:none}
+@media (prefers-reduced-motion:reduce){.hero3d{display:none}}
 </style>
 
 </head><body><a class="skip" href="#main">Skip to content</a>
@@ -745,7 +758,7 @@ select option { background: var(--bg); color: var(--ink); }
         var cover = p.stack ? 'data-img="img/' + p.stack[p.stack.length - 1] + '.jpg"' : "";
         return '<li><a class="ix" href="#case-' + p.slug + '" ' + cover + "><b>" + (p.client || p.title) + "</b><span>" + p.kind + "</span><i>" + p.year + "</i>" + ar + "</a></li>";
       }).join("");
-      return '<section class="hero" aria-labelledby="h1">' +
+      return '<section class="hero" aria-labelledby="h1"><div class="hero3d" aria-hidden="true"><iframe data-src="https://my.spline.design/liquidglasshero-clszlXaljpGbuwCaEuEFFgPJ/" title="" tabindex="-1" loading="lazy" allow="autoplay"></iframe></div>' +
         '<div class="hero-top"><span class="mono">Karachi, Pakistan &middot; Open to freelance and remote work</span><span class="tc" id="tc" aria-hidden="true">TC 00:00:00:00</span></div>' +
         '<h1 id="h1" tabindex="-1" aria-label="Syed Zain Hussain">' + chars("Syed Zain") + chars("Hussain", "o") + "</h1>" +
         '<div class="hero-grid"><div><p class="lede">Graphic designer, video editor and 2D animator. I make ad creatives, brand visuals and motion that look good and drive results.</p>' +
@@ -853,7 +866,7 @@ select option { background: var(--bg); color: var(--ink); }
     document.querySelectorAll(".nl").forEach(function (a) { if (a.getAttribute("data-r") === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
     var h1 = document.getElementById("h1"); if (h1) h1.focus({ preventScroll: true });
-    startTC(); setupReveal(main); initBook(); stagger();
+    startTC(); setTimeout(load3d,300); setupReveal(main); initBook(); stagger();
     setTimeout(function () { main.querySelectorAll('.rv:not(.in)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }); }, 1600);
   }
   document.addEventListener("pointermove", function (e) { var g = e.target.closest ? e.target.closest(".stat,.card,.caps li,.blk,.labt,.cta,.sk > div,.tl li,.pn a") : null; if (!g) return; var r = g.getBoundingClientRect(); g.style.setProperty("--mx", (e.clientX - r.left) + "px"); g.style.setProperty("--my", (e.clientY - r.top) + "px"); });
@@ -1138,6 +1151,9 @@ select option { background: var(--bg); color: var(--ink); }
   window.addEventListener("hashchange", route);
   route();
 })();
+
+  function load3d(){var h=document.querySelector(".hero3d iframe");if(!h||h.src)return;h.addEventListener("load",function(){h.parentNode.classList.add("on")});h.src=h.getAttribute("data-src")}
+  if(document.readyState==="complete")setTimeout(load3d,300);else window.addEventListener("load",function(){setTimeout(load3d,300)});
 </script>
 
 </body></html>
